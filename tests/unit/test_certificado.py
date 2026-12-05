@@ -53,10 +53,22 @@ def test_identificador_e_estavel_e_muda_com_o_conteudo():
     assert emitir(obitos(0.5)).identificador() != a.identificador()
 
 
-def test_celula_pequena_marca_risco_medio():
+def test_celula_pequena_e_suprimida_e_fonte_restrita_eleva_risco():
     d = obitos()
     d[1] = 3
-    assert emitir(d).privacidade.risco == "medio"
+    c = emitir(d)  # fonte_publica=False por padrao (fail-closed)
+    assert c.privacidade.risco == "medio" and c.completude.menor_celula_suprimida
+    assert c.completude.menor_celula_publicada is None
+    assert 3.0 not in c.completude.model_dump().values()  # o valor 3 nao vaza no laudo
+
+
+def test_fonte_publica_nao_eleva_risco_mas_ainda_suprime():
+    d = obitos()
+    d[1] = 3
+    r = resultado(d)
+    c = emitir_certificado_e0(r, d, PY, entradas_sha256={}, commit_git=None,
+                              malha_territorial="t", reexecucao="r", fonte_publica=True)
+    assert c.privacidade.risco == "baixo" and c.completude.menor_celula_suprimida
 
 
 def test_adequacao_regras():

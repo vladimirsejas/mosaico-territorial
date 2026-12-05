@@ -57,7 +57,8 @@ class CertCompletude(BaseModel):
     total_obitos: float = Field(ge=0)
     faixas_sem_obitos: int = Field(ge=0)
     faixas_total: int = Field(gt=0)
-    menor_celula_positiva: float | None = None
+    menor_celula_publicada: float | None = None
+    menor_celula_suprimida: bool = False
 
 
 class CertPrivacidade(BaseModel):
@@ -65,7 +66,9 @@ class CertPrivacidade(BaseModel):
 
     risco: Risco
     regra: str = Field(min_length=1)
-    limiar_celula: int | None = None
+    limiar_celula: int = Field(gt=0)
+    fonte_publica: bool
+    celulas_abaixo_limiar: int = Field(ge=0)
 
 
 class CertProveniencia(BaseModel):

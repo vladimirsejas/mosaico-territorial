@@ -9,14 +9,13 @@ from mosaico_territorial.contratos.certificado import (
     CertEstabilidade,
     CertificadoTerritorial,
     CertIncerteza,
-    CertPrivacidade,
     CertProveniencia,
 )
 from mosaico_territorial.contratos.resultado import Resultado
 from mosaico_territorial.motores import contribuicao_por_faixa
+from mosaico_territorial.qualidade.privacidade import avaliar_privacidade
 
 Z95 = 1.959964
-LIMIAR_CELULA = 5
 # Regra v0 (a revisar com validação): largura do semi-intervalo de 95%, em anos de e0.
 LIMITES_ADEQUACAO = ((0.5, "A"), (1.0, "B"), (2.0, "C"))
 LIMITE_INFLUENCIA_ANOS = 1.0
@@ -54,6 +53,7 @@ def emitir_certificado_e0(
     reexecucao: str,
     semente: int = 20261124,
     estabilidade: CertEstabilidade | None = None,
+    fonte_publica: bool = False,
 ) -> CertificadoTerritorial | None:
     """Emite o laudo de um Resultado de e0. Devolve None se o resultado foi suprimido."""
     if resultado.suprimido:
@@ -64,15 +64,15 @@ def emitir_certificado_e0(
     contribuicoes = contribuicao_por_faixa(
         obitos, pessoas_ano, resultado.sexo or "", semente=semente
     )
-    positivas = [float(o) for o in obitos if o > 0]
     sem_obitos = sum(1 for o in obitos if o <= 0)
     completo = all(p > 0 for p in pessoas_ano)
-    celula_min = min(positivas) if positivas else None
+    privacidade, menor_publicada, suprimida = avaliar_privacidade(
+        obitos, fonte_publica=fonte_publica
+    )
     avaliada = estabilidade is not None and estabilidade.status == "avaliada"
     influencia = (
         estabilidade.metricas.get("desvio_leave_one_out_max_anos") if avaliada else None
     )
-    risco = "medio" if celula_min is not None and celula_min < LIMIAR_CELULA else "baixo"
 
     return CertificadoTerritorial(
         indicador_id=resultado.indicador_id,
@@ -99,16 +99,10 @@ def emitir_certificado_e0(
             total_obitos=float(sum(obitos)),
             faixas_sem_obitos=sem_obitos,
             faixas_total=len(obitos),
-            menor_celula_positiva=celula_min,
+            menor_celula_publicada=menor_publicada,
+            menor_celula_suprimida=suprimida,
         ),
-        privacidade=CertPrivacidade(
-            risco=risco,
-            regra=(
-                f"heuristica v0: risco medio se alguma celula de obitos por faixa etaria "
-                f"tem entre 1 e {LIMIAR_CELULA - 1} obitos; nao e garantia formal de privacidade"
-            ),
-            limiar_celula=LIMIAR_CELULA,
-        ),
+        privacidade=privacidade,
         proveniencia=CertProveniencia(
             entradas_sha256=dict(entradas_sha256),
             commit_git=commit_git,

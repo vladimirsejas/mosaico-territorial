@@ -61,7 +61,8 @@ def emitir(pasta: Path, saida: Path, periodo: str = "2022-2024") -> pd.DataFrame
             sub = por_micro.get((codigo, sexo))
             estab = estabilidade_da_unidade(sub, sum(py)) if sub is not None else None
             cert = emitir_certificado_e0(
-                res, obitos, py, entradas_sha256=entradas, commit_git=commit, estabilidade=estab,
+                res, obitos, py, entradas_sha256=entradas, commit_git=commit,
+                estabilidade=estab, fonte_publica=True,
                 malha_territorial="microrregioes IBGE (versao da malha nao registrada na fonte)",
                 reexecucao=comando,
             )
