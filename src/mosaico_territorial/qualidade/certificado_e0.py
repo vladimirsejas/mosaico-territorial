@@ -54,6 +54,7 @@ def emitir_certificado_e0(
     semente: int = 20261124,
     estabilidade: CertEstabilidade | None = None,
     fonte_publica: bool = False,
+    ambiente: Mapping[str, str] | None = None,
 ) -> CertificadoTerritorial | None:
     """Emite o laudo de um Resultado de e0. Devolve None se o resultado foi suprimido."""
     if resultado.suprimido:
@@ -109,6 +110,7 @@ def emitir_certificado_e0(
             versao_metodo=resultado.versao_metodo,
             malha_territorial=malha_territorial,
             reexecucao=reexecucao,
+            ambiente=dict(ambiente or {}),
         ),
         adequacao=classificar_adequacao(semi, completo, influencia),
         adequacao_regra=REGRA_ADEQUACAO,

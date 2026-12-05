@@ -98,3 +98,14 @@ def test_suprimido_nao_gera_certificado():
     assert r.suprimido
     assert emitir_certificado_e0(r, d, PY, entradas_sha256={}, commit_git=None,
                                  malha_territorial="t", reexecucao="r") is None
+
+
+def test_identificador_cientifico_ignora_commit_e_ambiente():
+    d = obitos()
+    a = emitir(d)
+    b = a.model_copy(update={"proveniencia": a.proveniencia.model_copy(
+        update={"commit_git": "outro", "ambiente": {"numpy": "9"}, "reexecucao": "x"})})
+    assert a.identificador() != b.identificador()
+    assert a.identificador_cientifico() == b.identificador_cientifico()
+    c = emitir(obitos(0.5))
+    assert a.identificador_cientifico() != c.identificador_cientifico()

@@ -79,6 +79,7 @@ class CertProveniencia(BaseModel):
     versao_metodo: str = Field(min_length=1)
     malha_territorial: str = Field(min_length=1)
     reexecucao: str = Field(min_length=1)
+    ambiente: dict[str, str] = Field(default_factory=dict)
 
 
 class CertificadoTerritorial(BaseModel):
@@ -103,6 +104,18 @@ class CertificadoTerritorial(BaseModel):
     componentes_avaliados: tuple[str, ...]
 
     def identificador(self) -> str:
-        """SHA-256 do conteúdo canônico: o mesmo laudo tem sempre o mesmo identificador."""
+        """SHA-256 do laudo completo: o mesmo laudo tem sempre o mesmo identificador."""
         conteudo = json.dumps(self.model_dump(mode="json"), sort_keys=True, ensure_ascii=False)
+        return hashlib.sha256(conteudo.encode("utf-8")).hexdigest()
+
+    def identificador_cientifico(self) -> str:
+        """SHA-256 do conteúdo científico, sem commit, comando nem ambiente.
+
+        Dois laudos com o mesmo identificador científico dizem a mesma coisa sobre o
+        indicador, mesmo que tenham sido emitidos em máquinas ou commits diferentes.
+        """
+        dados = self.model_dump(mode="json")
+        for campo in ("commit_git", "reexecucao", "ambiente"):
+            dados["proveniencia"].pop(campo, None)
+        conteudo = json.dumps(dados, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(conteudo.encode("utf-8")).hexdigest()

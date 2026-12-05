@@ -8,6 +8,7 @@ A estabilidade territorial usa os municípios de cada microrregião. Nada é gra
 pasta de entrada.
 """
 
+import platform
 import sys
 from datetime import date
 from pathlib import Path
@@ -16,7 +17,7 @@ import pandas as pd
 
 from mosaico_territorial.indicadores.esperanca_vida import calcular_esperanca_vida_ao_nascer
 from mosaico_territorial.motores import GRUPOS_INICIO
-from mosaico_territorial.procedencia.execucao import commit_git_atual
+from mosaico_territorial.procedencia.execucao import commit_git_atual, versoes_dependencias
 from mosaico_territorial.procedencia.manifesto import calcular_sha256
 from mosaico_territorial.qualidade.certificado_e0 import emitir_certificado_e0
 from mosaico_territorial.qualidade.estabilidade_territorial import estabilidade_da_unidade
@@ -42,6 +43,7 @@ def emitir(pasta: Path, saida: Path, periodo: str = "2022-2024") -> pd.DataFrame
         mapa, left_on="codigo", right_on="municipio", how="inner"
     )
     por_micro = {chave: g for chave, g in mun.groupby(["microrregiao", "sexo"])}
+    ambiente = {**versoes_dependencias(), "python": platform.python_version()}
     commit = commit_git_atual(Path(__file__).resolve().parent)
     comando = f"python scripts/emitir_e0_nacional.py PASTA_EXPVIDA PASTA_SAIDA {periodo}"
     saida.mkdir(parents=True, exist_ok=True)
@@ -62,7 +64,7 @@ def emitir(pasta: Path, saida: Path, periodo: str = "2022-2024") -> pd.DataFrame
             estab = estabilidade_da_unidade(sub, sum(py)) if sub is not None else None
             cert = emitir_certificado_e0(
                 res, obitos, py, entradas_sha256=entradas, commit_git=commit,
-                estabilidade=estab, fonte_publica=True,
+                estabilidade=estab, fonte_publica=True, ambiente=ambiente,
                 malha_territorial="microrregioes IBGE (versao da malha nao registrada na fonte)",
                 reexecucao=comando,
             )
@@ -80,6 +82,7 @@ def emitir(pasta: Path, saida: Path, periodo: str = "2022-2024") -> pd.DataFrame
                 "adequacao": cert.adequacao if cert else None,
                 "risco_privacidade": cert.privacidade.risco if cert else None,
                 "certificado_id": cert.identificador() if cert else None,
+                "certificado_id_cientifico": cert.identificador_cientifico() if cert else None,
             })
     resumo = pd.DataFrame(linhas)
     resumo.to_csv(saida / "resumo.csv", index=False)
