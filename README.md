@@ -4,6 +4,8 @@ Plataforma aberta e modular para processamento, análise e monitoramento de indi
 
 > **Status:** início do desenvolvimento. A primeira versão será um motor local e reproduzível de indicadores de mortalidade e sobrevivência. Não é ainda uma plataforma de produção nem um sistema de apoio à decisão.
 
+Visão completa e caminho de entregas: [docs/VISAO.md](docs/VISAO.md).
+
 ## Objetivo
 
 Construir uma infraestrutura científica e computacional capaz de transformar bases públicas em indicadores territoriais verificáveis. Cada resultado deverá informar sua fonte, território, período, método, parâmetros, validações e limitações.
