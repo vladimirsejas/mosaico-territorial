@@ -1,7 +1,5 @@
 """Interface de linha de comando do Mosaico Territorial."""
 
-from typing import Annotated
-
 import typer
 
 from mosaico_territorial import __version__
