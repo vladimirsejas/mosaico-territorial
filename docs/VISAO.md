@@ -1,77 +1,63 @@
 # Visão: Mosaico Territorial
 
-**Mosaico Territorial: plataforma de inteligência e análise de políticas públicas.**
+**Mosaico Territorial: infraestrutura de inteligência territorial para políticas públicas.**
 
-O Mosaico Territorial não é uma cópia do mosaico-sus com outro nome. Os dois compartilham a
-mesma ambição de rigor, mas têm identidades, públicos e escopos diferentes.
+O Mosaico Territorial é um projeto independente. Tem a mesma estatura de ambição do
+mosaico-sus, mas outra natureza: identidade, arquitetura e fundamentos científicos próprios.
+Não é um mosaico-sus maior, nem um agregador de bibliotecas, nem um painel de mapas.
 
-## Relação com o mosaico-sus
+## Natureza do projeto
 
-- **mosaico-sus** é a base científica preservada: uma biblioteca especializada que transforma
-  dados públicos do SUS em indicadores territoriais, associada à publicação no JOSS. Mantém
-  seu código, sua identidade e sua finalidade. Não é alterado por este projeto e não depende
-  dele.
-- **Mosaico Territorial** é a evolução do conceito: um motor de inteligência territorial para
-  políticas públicas. Usa o mosaico-sus como uma de suas ferramentas científicas (o motor de
-  mortalidade e sobrevivência) e acrescenta o que a biblioteca não pretende ser: integração
-  de domínios, procedência, catálogo versionado e apoio à decisão.
+O mosaico-sus parte de uma fonte (o SUS) e produz indicadores de saúde. O Mosaico Territorial
+parte de um problema que atravessa qualquer fonte pública: os dados chegam em unidades
+territoriais diferentes (município, microrregião, setor censitário, CEP, área de cobertura de
+um serviço), essas unidades mudam com o tempo, e os números só se comparam se esse problema
+for resolvido com rigor. O território é o objeto científico do projeto.
 
-## O que ele não é
+O mosaico-sus é uma referência técnica e não determina a arquitetura. O código do
+Mosaico Territorial não depende dele.
 
-Não é um painel de mapas e gráficos, não é um segundo mosaico-sus e não se limita à saúde.
-Mortalidade e expectativa de vida são o **primeiro domínio científico**, escolhido para
-construir uma base sólida; a arquitetura nasce preparada para receber outros.
+## Motores analíticos próprios
 
-## Perguntas que ele deve saber responder
+1. **Sobrevivência** (implementado): tábua de vida abreviada com incerteza por simulação,
+   validada contra os valores publicados pelo EXPVIDA (São Paulo e microrregião de Rio Claro).
+2. **Harmonização territorial**: tradução de dados entre unidades territoriais, no espaço e
+   no tempo, com a incerteza da tradução.
+3. **Estimação em áreas pequenas**: números confiáveis onde a amostra é pequena.
+4. **Desigualdade e concentração**: medidas entre territórios.
+5. **Acesso a serviços**: relação entre oferta de serviço e população atendida.
 
-1. Onde estão as maiores desigualdades?
-2. Quais territórios apresentam maior vulnerabilidade?
-3. Onde os serviços públicos são insuficientes em relação à população?
-4. Como os indicadores mudam ao longo do tempo?
-5. Onde uma política pública deveria concentrar atenção?
+Todos produzem o mesmo contrato `Resultado` e o mesmo manifesto de execução, que são a
+espinha dorsal de confiança do projeto (fonte, método, natureza observado/estimado/inferido,
+incerteza e receita para refazer o cálculo).
 
-Cada resposta traz o valor, a incerteza, a fonte e a receita para refazer o cálculo.
+## Perguntas que o sistema responde
 
-## Dimensões (domínios)
+Onde estão as maiores desigualdades? Quais territórios são mais vulneráveis? Onde os serviços
+públicos são insuficientes para a população? Como os indicadores mudam no tempo? Onde uma
+política pública deveria concentrar atenção?
 
-Saúde e mortalidade; expectativa de vida e sobrevivência; educação; vulnerabilidade social;
-infraestrutura e serviços públicos; desigualdades territoriais; distribuição e acesso às
-políticas públicas. Entram progressivamente, um por vez, sempre no mesmo contrato.
+## Domínios
 
-## O que precisa nascer de novo
-
-Não outro mosaico-sus, e sim uma arquitetura capaz de:
-
-1. integrar motores especializados e independentes (saúde via mosaico-sus; outros domínios
-   com motores próprios);
-2. preservar a procedência dos dados (contrato `Resultado` e manifesto de execução, já
-   implementados);
-3. produzir indicadores comparáveis entre domínios e reproduzíveis por terceiros;
-4. publicar um catálogo versionado e citável, com atlas e API construídos sobre ele;
-5. apoiar decisão com honestidade estatística: intervalos de incerteza e limites do dado.
-
-## Diferencial
-
-Estatística pública com "nota fiscal": quem recebe um resultado verifica a fonte, repete o
-cálculo e vê quanto confiar, em qualquer domínio.
+Saúde e mortalidade (primeiro domínio, escolhido para construir base sólida); alimentação e
+abastecimento (AGRONEXO); educação; vulnerabilidade social; infraestrutura e serviços;
+acesso a políticas públicas. Entram um de cada vez, no mesmo contrato.
 
 ## Para quem
 
 Secretarias municipais e estaduais, consórcios intermunicipais, órgãos de controle,
-pesquisadores e jornalistas de dados. Núcleo aberto e serviço de implantação de observatórios.
+pesquisadores e jornalistas de dados.
 
-## Caminho técnico
+## Caminho até fevereiro de 2027
 
-- **Fase 1, domínio fundador (saúde).** Cálculo validado contra o EXPVIDA (São Paulo e
-  microrregião de Rio Claro, feito); leitura de óbitos e população brutos; Rio Claro como
-  piloto municipal.
-- **Fase 2, segundo domínio.** Abastecimento alimentar (AGRONEXO) no mesmo contrato, provando
-  que a arquitetura não é só de saúde.
-- **Fase 3, comparabilidade e catálogo.** Indicadores de domínios distintos lado a lado,
-  versionamento e primeiro atlas.
-- **Fase 4, escala.** Brasil inteiro, novos domínios e piloto com uma prefeitura.
+- **Dezembro**: motor de sobrevivência próprio validado (feito); dados brutos de óbitos e
+  população de Rio Claro; e0 municipal com incerteza.
+- **Janeiro**: segundo domínio (alimentação, com dados do AGRONEXO) no mesmo contrato e
+  primeiro motor de harmonização territorial.
+- **Fevereiro**: catálogo simples de indicadores e demonstração de Rio Claro, com número,
+  incerteza e fonte, pronta para edital (Inova, FAPESP ou similar).
 
 ## Princípios
 
 Nenhum resultado sem fonte e método. Observado, estimado e inferido nunca se misturam. Dados
-pessoais não entram. O mosaico-sus permanece intacto e independente.
+pessoais não entram. Motores próprios, validados contra resultados publicados.

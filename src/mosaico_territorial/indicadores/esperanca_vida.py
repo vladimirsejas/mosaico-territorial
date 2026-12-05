@@ -1,17 +1,15 @@
-"""Cálculo da expectativa de vida ao nascer via Mosaico-SUS.
+"""Indicador de expectativa de vida ao nascer.
 
-Este módulo adapta o cálculo validado do mosaico-sus ao contrato comum
-Resultado do Mosaico Territorial. Não replica fórmulas demográficas.
+Liga o motor de sobrevivência próprio do Mosaico Territorial ao contrato comum
+Resultado.
 """
 
 from collections.abc import Sequence
 from datetime import date
 from math import isfinite
 
-from mosaico_sus import NG, intervalo_e0
-from mosaico_sus import __version__ as VERSAO_MOSAICO_SUS
-
 from mosaico_territorial.contratos import Resultado
+from mosaico_territorial.motores import NUM_GRUPOS, esperanca_vida_com_incerteza
 
 
 def calcular_esperanca_vida_ao_nascer(
@@ -27,15 +25,15 @@ def calcular_esperanca_vida_ao_nascer(
     simulacoes: int = 200,
     semente: int = 20261124,
 ) -> Resultado:
-    """Calcula e0 e IC 95% usando o Mosaico-SUS.
+    """Calcula e0 e IC 95% com o motor de sobrevivência do Mosaico Territorial.
 
-    As listas devem seguir os grupos etários oficiais do Mosaico-SUS:
+    As listas devem seguir os grupos etários do motor:
     0, 1-4, 5-9, ..., 75-79 e 80+.
     """
     if sexo not in ("1", "2"):
         raise ValueError("sexo deve ser '1' (homens) ou '2' (mulheres).")
-    if len(obitos) != NG or len(pessoas_ano) != NG:
-        raise ValueError(f"obitos e pessoas_ano devem conter {NG} grupos etários.")
+    if len(obitos) != NUM_GRUPOS or len(pessoas_ano) != NUM_GRUPOS:
+        raise ValueError(f"obitos e pessoas_ano devem conter {NUM_GRUPOS} grupos etários.")
     if simulacoes < 20:
         raise ValueError("São necessárias pelo menos 20 simulações para estimar o intervalo.")
     if not fontes or any(not fonte.strip() for fonte in fontes):
@@ -58,10 +56,9 @@ def calcular_esperanca_vida_ao_nascer(
         "unidade": "anos",
         "natureza": "estimado",
         "fontes": tuple(fontes),
-        "metodo": "mosaico_sus.intervalo_e0 (tabua abreviada + simulacao de Poisson)",
+        "metodo": "motores.sobrevivencia (tabua abreviada de Chiang + simulacao de Poisson)",
         "versao_metodo": (
-            f"mosaico-sus=={VERSAO_MOSAICO_SUS}; "
-            f"simulacoes={simulacoes}; semente={semente}"
+            f"motor-sobrevivencia=1; simulacoes={simulacoes}; semente={semente}"
         ),
     }
 
@@ -72,17 +69,17 @@ def calcular_esperanca_vida_ao_nascer(
             motivo_supressao="pessoas-ano ausentes ou não positivas em ao menos um grupo etário",
         )
 
-    estimativa = intervalo_e0(d, py, sexo, simulacoes=simulacoes, semente=semente)
+    estimativa = esperanca_vida_com_incerteza(d, py, sexo, simulacoes=simulacoes, semente=semente)
     if estimativa is None:
         return Resultado(
             **metadados,
             suprimido=True,
-            motivo_supressao="Mosaico-SUS não conseguiu calcular a tábua de vida",
+            motivo_supressao="não foi possível calcular a tábua de vida com esses dados",
         )
 
-    valor = float(estimativa["e0"])
-    inferior = float(estimativa["inferior"])
-    superior = float(estimativa["superior"])
+    valor = estimativa.e0
+    inferior = estimativa.inferior
+    superior = estimativa.superior
     if not all(isfinite(numero) for numero in (valor, inferior, superior)):
         return Resultado(
             **metadados,

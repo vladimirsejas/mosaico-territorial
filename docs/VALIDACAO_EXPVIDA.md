@@ -28,7 +28,7 @@ publicado pelo EXPVIDA.
 | Mulheres | 79.8981 |
 
 O teste recalcula esses valores no Mosaico Territorial usando
-`mosaico_sus.intervalo_e0`. O intervalo de 95% é recalculado com 200 simulações
+`motores.sobrevivencia.esperanca_vida_com_incerteza`. O intervalo de 95% é recalculado com 200 simulações
 de Poisson e semente fixa; o teste de concordância numérica incide sobre a
 estimativa pontual, não sobre a igualdade dos intervalos, pois a referência
 publicada usa uma configuração de simulação própria.

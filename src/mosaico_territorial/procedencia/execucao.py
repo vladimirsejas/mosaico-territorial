@@ -11,7 +11,7 @@ from mosaico_territorial.contratos import Execucao
 from mosaico_territorial.procedencia.manifesto import ManifestoArquivo, criar_manifesto_arquivo
 
 DEPENDENCIAS_PADRAO = (
-    "mosaico-territorial", "mosaico-sus", "pandas", "pyarrow", "pydantic", "PyYAML"
+    "mosaico-territorial", "numpy", "pandas", "pyarrow", "pydantic", "PyYAML"
 )
 
 

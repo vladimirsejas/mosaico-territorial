@@ -6,9 +6,9 @@ from datetime import date
 from pathlib import Path
 
 import pytest
-from mosaico_sus import INICIO
 
 from mosaico_territorial.indicadores import calcular_esperanca_vida_ao_nascer
+from mosaico_territorial.motores import GRUPOS_INICIO as INICIO
 
 PASTA = Path(__file__).parent.parent
 ENTRADAS = PASTA / "fixtures" / "expvida_sp_2022_2024.csv"
@@ -61,7 +61,7 @@ def test_e0_sp_2022_2024_reproduz_valor_publicado_pelo_expvida(sexo):
     assert resultado.natureza == "estimado"
     assert resultado.valor == pytest.approx(esperado, abs=TOLERANCIA)
     assert resultado.limite_inferior <= resultado.valor <= resultado.limite_superior
-    assert "mosaico-sus==0.10.2" in resultado.versao_metodo
+    assert "motor-sobrevivencia" in resultado.versao_metodo
 
 
 def test_pessoas_ano_zero_suprime_resultado_sem_inventar_valor():
@@ -127,5 +127,5 @@ def test_manifesto_registra_entradas_saida_versoes_e_commit(tmp_path):
     assert len(manifesto.saidas) == 1
     assert manifesto.saidas[0].sha256
     assert manifesto.commit_git
-    assert manifesto.dependencias["mosaico-sus"] == "0.10.2"
+    assert "mosaico-sus" not in manifesto.dependencias
     assert manifesto.execucao.parametros["territorio"] == "35"
