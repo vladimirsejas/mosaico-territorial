@@ -8,13 +8,12 @@ version = "0.1.0"
 description = "Motor aberto e reproduzível de indicadores territoriais de políticas públicas."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
-license = { file = "LICENSE" }
+license = "MIT"
 authors = [{ name = "Vladimir Sejas" }]
 keywords = ["território", "políticas públicas", "saúde pública", "indicadores", "reprodutibilidade"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.12",
   "Topic :: Scientific/Engineering :: Information Analysis",
