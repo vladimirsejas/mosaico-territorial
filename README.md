@@ -19,6 +19,24 @@ Construir uma infraestrutura científica e computacional capaz de transformar ba
 
 O primeiro recorte de desenvolvimento será o estado de São Paulo, com Rio Claro usado como território de referência para testes e conferências.
 
+## Funcionalidades implementadas
+
+- Leitura local de CSV (UTF-8) e Parquet.
+- Preservação de códigos territoriais como texto.
+- Inspeção de quantidade de linhas, colunas, valores ausentes e linhas duplicadas.
+- Validação inicial do formato de códigos municipais IBGE (sete dígitos).
+- Manifesto de integridade de arquivos com SHA-256.
+- CLI para consultar versão, status, inspecionar arquivos e gerar manifestos.
+
+Exemplos:
+
+```powershell
+mosaico-territorial version
+mosaico-territorial status
+mosaico-territorial inspecionar data/raw/municipios.csv
+mosaico-territorial manifesto data/raw/municipios.csv
+```
+
 ## Fora do MVP
 
 Interfaces web, chatbot, IA generativa, microsserviços, API pública, processamento de dados pessoais identificáveis, federação entre instituições e integração simultânea de todos os domínios de políticas públicas.
@@ -37,9 +55,11 @@ Interfaces web, chatbot, IA generativa, microsserviços, API pública, processam
 ```text
 src/mosaico_territorial/
   contratos/       # estruturas comuns do domínio
+  ingestao/        # leitura local CSV e Parquet
+  normalizacao/    # validação de dimensões territoriais
+  procedencia/     # hashes e manifestos de arquivos
   cli.py           # interface de linha de comando
   config.py        # configuração de execução
-  __init__.py
 tests/
   unit/
 configs/
@@ -48,7 +68,7 @@ docs/
 
 ## Ambiente de desenvolvimento
 
-Requer Python 3.12 ou superior dentro da série 3.x suportada pelo projeto.
+Requer Python 3.12.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -56,11 +76,12 @@ py -3.12 -m venv .venv
 python -m pip install --upgrade pip
 pip install -e ".[dev]"
 pytest
+ruff check .
 ```
 
 ## Situação
 
-O repositório está na fase de fundação. Os contratos e a CLI iniciais serão evoluídos antes da implementação dos pipelines científicos. Nenhum indicador deve ser considerado validado apenas por estar disponível no software.
+O repositório está na fase de fundação. A leitura e a inspeção de arquivos já existem; ingestão específica do SIM, normalização demográfica, cálculo de indicadores, incerteza e pipeline científico ainda precisam ser implementados e validados. Nenhum indicador deve ser considerado validado apenas por estar disponível no software.
 
 ## Licença
 
