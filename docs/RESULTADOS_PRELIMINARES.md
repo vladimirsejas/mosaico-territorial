@@ -28,3 +28,25 @@ isso, e não rotular a unidade de "instável".
 - Os cortes de 30% e 50% de dominância são descritivos, não validados.
 
 Reprodução: scripts/separar_dominancia.py e scripts/sensibilidade_estabilidade.py.
+
+## Harmonização contra verdade sintética e contra o tobler
+
+`scripts/benchmark_sintetico.py` cria um mundo de 20 mil indivíduos em 20 km por 20 km, com
+núcleos urbanos, agrega em 30 zonas-fonte e transfere para 60 zonas-alvo diferentes, onde a
+contagem verdadeira é conhecida. Foram 30 réplicas para cada nível de concentração urbana.
+Erro mediano (WAPE, soma dos erros absolutos sobre o total):
+
+| Concentração | Areal (nosso) | tobler | Dasimétrico | Pop. auxiliar |
+|---|---|---|---|---|
+| 0% (uniforme) | 0,035 | 0,035 | 0,034 | 0,059 |
+| 50% | 0,355 | 0,355 | 0,325 | 0,052 |
+| 80% | 0,540 | 0,540 | 0,449 | 0,046 |
+
+O peso areal do mosaico-territorial dá o mesmo resultado do `area_interpolate` do tobler
+(teste automático). Quando a população é concentrada, o peso areal erra de 35% a 54% e o
+peso por população auxiliar (amostra de 30% dos pontos, deslocados cerca de 150 m) erra
+cerca de 5%. Com população uniforme o areal é melhor, porque o auxiliar tem ruído de
+amostragem. A máscara dasimétrica deste teste é simples (150 m de buffer em torno da
+amostra) e ajuda pouco; uma máscara real (uso do solo) deve ir melhor, o que ainda não foi
+testado. O mundo é sintético: o resultado mostra o comportamento dos métodos, não o erro
+em dados reais.
