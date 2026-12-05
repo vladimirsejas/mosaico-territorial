@@ -54,3 +54,29 @@ Cada item acima é hipótese a ser comparada com a literatura antes de ser reivi
 - scielo.br/j/csc/a/TSLPZqBwMjKkPMBcnCYCwRB (GeoCNES)
 - scielo.br/j/csc/a/nJmZ95qnLMk6PWFThFVYXrx (mapa de equipes de atenção primária)
 - journal.r-project.org/articles/RJ-2023-039 (emdi)
+
+## Comunidades vizinhas (busca de 05/12/2026)
+
+Em vez de procurar ferramentas parecidas, procuramos comunidades que resolveram problemas
+análogos. Resultado: as peças existem separadas; não encontramos um objeto que as una para
+indicadores territoriais. Isto é ausência na nossa busca, não prova de ausência.
+
+- Proveniência: W3C PROV (modelo de entidades, atividades e agentes); OpenLineage (facetas
+  extensíveis para metadados de linhagem). Há trabalho discutindo proveniência e metrologia
+  juntas (arXiv 2102.08228).
+- Incerteza: GUM e JCGM 101 (propagação de distribuições por Monte Carlo); literatura de
+  propagação de erro em SIG (Goodchild, Heuvelink); interpolação areal bayesiana com
+  incerteza (Univ. de Dundee, 2013).
+- MAUP: S-maup (Duque et al., 2018); tese da UFMG (2024) com índice de sensibilidade.
+- Privacidade: TopDown do Censo dos EUA; risco bayesiano de reidentificação (Kazan e Reiter);
+  Eurostat (Bach, 2025) analisa o efeito de ruído de proteção sobre a expectativa de vida,
+  com incerteza analítica por modelo de Poisson (muito próximo do nosso e0).
+- Qualidade e laudo: W3C DQV (qualidade, estende DCAT, usa PROV-O); Código de Prática do
+  Reino Unido (comunicar incerteza); sinalizadores do Statistics Canada ("usar com cautela",
+  "pouco confiável"); Dataset Nutrition Label (para dados de IA); escore composto de
+  confiabilidade com limiar para uso em política de saúde (arXiv 2510.22080).
+
+Hipótese de contribuição: o objeto científico é o Certificado Territorial do indicador
+(incerteza com decomposição por fonte, estabilidade territorial, completude, risco de
+reidentificação, proveniência reexecutável e adequação para decisão), codificado em DQV e
+PROV. O software é o meio de emiti-lo.
