@@ -33,12 +33,12 @@ Mosaico Territorial por adaptadores que baixam da origem, e não por cópia de a
 
 | Peça | Arquivo | Estado | Destino |
 |---|---|---|---|
-| Catálogo federável, manifesto, actor, outbox | ciranda/seguir.py, servico.py, publicar.py, instancia.py | código | Federação de observatórios (fase posterior) |
+| Catálogo federável, manifesto, actor, outbox | ciranda/seguir.py, servico.py, publicar.py, instancia.py | código | Permanece no Ciranda. O Mosaico Territorial pode, no futuro, consumir catálogos publicados por ele, sem depender dele |
 | Cadeia de dados públicos (SIH, SIA, SIM, CNES, população, centros) | MISM2/etl/ (citado em FONTES_DOS_DADOS.md) | documentado | Adaptadores de fonte |
 | Distância de município a hospitais habilitados | páginas "Onde ser atendida" | código | Motor de acesso a serviços |
 | Áreas de USF | MISM 1/ | origem dos polígonos não registrada | Só o método de ligar endereço e área; arquivos aguardam origem |
 
-A Ciranda continua um projeto independente. Não há evidência de motor cartográfico próprio.
+A Ciranda é um projeto independente, com missão própria: federação e intercâmbio de catálogos e evidências públicas, com procedência. O Mosaico Territorial não a incorpora nem depende dela. Não há evidência de motor cartográfico próprio na Ciranda, e a interoperabilidade entre instâncias externas ainda precisa ser demonstrada.
 
 ## EXPVIDA
 

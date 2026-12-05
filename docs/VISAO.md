@@ -51,6 +51,16 @@ o modelo de relações (cruzar domínios sem confundir associação com causa) e
 reprodutibilidade (refazer qualquer resultado a partir de dados, método, parâmetros e
 versões). O inventário do que já existe está em `docs/MATRIZ_REAPROVEITAMENTO.md`.
 
+## Relação com outros projetos
+
+- **Ciranda**: infraestrutura federada para descobrir e compartilhar catálogos e evidências
+  públicas. O Ciranda faz circular o conhecimento; o Mosaico Territorial o investiga. São
+  projetos independentes e complementares, sem dependência obrigatória entre si.
+- **mosaico-sus**: ferramenta científica externa de saúde, preservada, que pode ser usada como
+  referência ou adaptador opcional.
+- **MISM, MISM2 e MISM3**: fontes de experiência e método territorial, com identidades e
+  históricos próprios; não são alterados.
+
 ## Para quem
 
 Secretarias municipais e estaduais, consórcios intermunicipais, órgãos de controle,
