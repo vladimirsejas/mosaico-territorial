@@ -1,5 +1,8 @@
 # Validação cruzada com o EXPVIDA
 
+> **Nota histórica.** As seções abaixo descrevem a primeira validação, feita quando o cálculo vinha do Mosaico-SUS 0.10.2. Essa dependência foi removida: o cálculo agora é do motor próprio (`motores.sobrevivencia`), validado contra o EXPVIDA em São Paulo e no Brasil (ver seção nacional ao final). O texto original é mantido por rastreabilidade.
+
+
 ## Objetivo
 
 Verificar se o Mosaico Territorial consegue consumir o cálculo do Mosaico-SUS e
