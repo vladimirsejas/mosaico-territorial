@@ -8,7 +8,8 @@ from collections.abc import Sequence
 from datetime import date
 from math import isfinite
 
-from mosaico_sus import NG, __version__ as VERSAO_MOSAICO_SUS, intervalo_e0
+from mosaico_sus import NG, intervalo_e0
+from mosaico_sus import __version__ as VERSAO_MOSAICO_SUS
 
 from mosaico_territorial.contratos import Resultado
 
