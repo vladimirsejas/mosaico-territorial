@@ -43,6 +43,14 @@ Saúde e mortalidade (primeiro domínio, escolhido para construir base sólida);
 abastecimento (AGRONEXO); educação; vulnerabilidade social; infraestrutura e serviços;
 acesso a políticas públicas. Entram um de cada vez, no mesmo contrato.
 
+## Fundamentos
+
+Quatro modelos sustentam o projeto: o modelo territorial (unidades, hierarquias e
+correspondências), o modelo de evidências (fonte, observação, estimativa, incerteza),
+o modelo de relações (cruzar domínios sem confundir associação com causa) e o modelo de
+reprodutibilidade (refazer qualquer resultado a partir de dados, método, parâmetros e
+versões). O inventário do que já existe está em `docs/MATRIZ_REAPROVEITAMENTO.md`.
+
 ## Para quem
 
 Secretarias municipais e estaduais, consórcios intermunicipais, órgãos de controle,
