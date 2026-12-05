@@ -26,6 +26,8 @@ O primeiro recorte de desenvolvimento será o estado de São Paulo, com Rio Clar
 - Inspeção de quantidade de linhas, colunas, valores ausentes e linhas duplicadas.
 - Validação inicial do formato de códigos municipais IBGE (sete dígitos).
 - Manifesto de integridade de arquivos com SHA-256.
+- Contrato `Resultado`: valor de um indicador por território e período, com natureza (observado, estimado ou inferido), incerteza, denominador e supressão com motivo. Resultado inválido não é aceito.
+- Manifesto de execução: liga arquivos de entrada e saída (com hash), parâmetros, versões das dependências e commit do código.
 - CLI para consultar versão, status, inspecionar arquivos e gerar manifestos.
 
 Exemplos:
