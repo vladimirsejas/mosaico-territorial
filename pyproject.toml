@@ -19,6 +19,7 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = [
+  "mosaico-sus @ git+https://github.com/vladimirsejas/mosaico-sus.git@fd8797e6c13f4bdf7780d4ae2c6e4ff21b944636",
   "duckdb>=1.1,<2",
   "pandas>=2.2,<4",
   "pyarrow>=18,<25",
