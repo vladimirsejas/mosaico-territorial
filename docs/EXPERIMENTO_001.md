@@ -55,3 +55,24 @@ idade por município.
 
 Apenas uma fonte de dados (EXPVIDA), um período, um indicador. Nota A–D é regra provisória sem
 estudo com usuários. Reexecução verificada em uma máquina só.
+
+## Parte C: quanto o subregistro de óbitos pesaria (cenário, não estimativa)
+
+Script: `scripts/sensibilidade_subregistro.py`. Os óbitos de todas as idades são multiplicados
+por 1/(1−s), com s = 5%, 10% e 20%. É um cenário uniforme e explícito; o subregistro real varia
+com idade e lugar e ainda não foi estimado.
+
+| Estado | Queda mediana de e0 com 5% | Laudos em que a queda supera o semi-intervalo (5%) | Queda mediana com 10% |
+|---|---|---|---|
+| SP | 0,72 ano | 82,5% | 1,46 |
+| BA | 0,85 ano | 84,4% | 1,73 |
+| PA | 0,84 ano | 61,4% | 1,71 |
+| RS | 0,73 ano | 72,9% | 1,49 |
+| GO | 0,80 ano | 50,0% | 1,64 |
+
+Leitura: se faltassem apenas 5% dos óbitos registrados, a esperança de vida cairia cerca de
+0,7 a 0,85 ano ao corrigir, tanto quanto o próprio intervalo de confiança do laudo (mediana
+0,5 a 0,8 ano). Ou seja, a fonte de incerteza que o laudo hoje só declara como não quantificada
+tem o mesmo tamanho da que ele quantifica. Isso justifica incluí-la no laudo como cenário de
+sensibilidade, e não apenas como aviso. O teste deste experimento não diz qual cenário é o
+real.
