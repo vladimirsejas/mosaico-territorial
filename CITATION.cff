@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software in research, please cite it."
+title: "Mosaico Territorial"
+type: software
+authors:
+  - family-names: Sejas
+    given-names: Vladimir
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/vladimirsejas/mosaico-territorial"

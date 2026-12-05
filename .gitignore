@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local data: never commit source datasets or generated analytical outputs
+data/raw/
+data/staging/
+data/processed/
+data/results/
+*.parquet
+*.duckdb
+*.sqlite
+*.db
+
+# Local run artifacts
+.artifacts/
+.logs/

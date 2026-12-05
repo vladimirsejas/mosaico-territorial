@@ -1,0 +1,21 @@
+projeto:
+  nome: mosaico-territorial
+  ambiente: desenvolvimento
+
+analise:
+  dominio_inicial: mortalidade_e_sobrevivencia
+  territorio:
+    nivel: estado
+    codigo: "35"
+    nome: São Paulo
+  periodo:
+    inicio: 2013
+    fim: 2025
+
+dados:
+  diretorio_base: data
+  manter_dados_brutos: true
+
+reprodutibilidade:
+  calcular_hash_sha256: true
+  registrar_versoes: true
