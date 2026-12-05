@@ -59,3 +59,14 @@ com os arquivos de entrada locais e seus manifestos de proveniência.
   `tests/expvida_obitos_por_idade_uf_brasil.csv` e
   `tests/expvida_indicadores_uf_brasil.csv`, commit
   `fd8797e6c13f4bdf7780d4ae2c6e4ff21b944636`.
+
+
+## Execução verificada
+
+- CI: execução 22, concluída com sucesso.
+- Commit testado: `37cf70a2b415c9e6d3dc205711e5f98b5c5d02bb`.
+- Qualidade: Ruff aprovado.
+- Testes: **48 aprovados**, em 0,90 segundo.
+- Testes de integração novos: 4 aprovados (homens, mulheres, supressão por pessoas-ano inválidas e manifesto de execução).
+
+A aprovação confirma que as duas estimativas pontuais foram reproduzidas dentro da tolerância definida e que o manifesto consegue registrar hashes das entradas e da saída, parâmetros, versões de dependências e commit Git.
