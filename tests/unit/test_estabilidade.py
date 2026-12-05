@@ -44,3 +44,10 @@ def test_estabilidade_baixa_rebaixa_um_nivel():
     assert classificar_adequacao(0.3, True, 1.5) == "B"
     assert classificar_adequacao(5.0, True, 1.5) == "D"
     assert classificar_adequacao(0.3, True, None) == "A"
+
+
+def test_nota_aponta_municipio_mais_influente():
+    d = sub([75, 75, 75, 60], semi=0.5)
+    d["pessoas_ano"] = [100, 100, 100, 10000]
+    d["codigo"] = ["a", "b", "c", "grande"]
+    assert "grande" in estabilidade_da_unidade(d, 10300).nota

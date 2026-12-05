@@ -61,6 +61,10 @@ def estabilidade_da_unidade(sub: pd.DataFrame, pessoas_ano_total: float) -> Cert
         abs(float(np.average(np.delete(e, i), weights=np.delete(pa, i))) - media_pop)
         for i in range(k)
     ]
+    mais_influente = ""
+    if "codigo" in avaliaveis.columns:
+        codigo = str(avaliaveis["codigo"].iloc[int(np.argmax(desvios))])
+        mais_influente = f"municipio mais influente: {codigo}; "
     return CertEstabilidade(
         status="avaliada",
         indice=1.0 - i2,
@@ -73,5 +77,8 @@ def estabilidade_da_unidade(sub: pd.DataFrame, pessoas_ano_total: float) -> Cert
             "maior_parcela_populacao": float(pa.max() / pa.sum()),
             "desvio_leave_one_out_max_anos": float(max(desvios)),
         },
-        nota="proxy de sensibilidade a agregacao; nao substitui teste com malhas alternativas",
+        nota=(
+            mais_influente
+            + "proxy de sensibilidade a agregacao; nao substitui teste com malhas alternativas"
+        ),
     )

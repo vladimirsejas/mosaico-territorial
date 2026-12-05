@@ -73,6 +73,7 @@ def emitir(pasta: Path, saida: Path, periodo: str = "2022-2024") -> pd.DataFrame
                 "semi_intervalo": cert.incerteza.semi_intervalo if cert else None,
                 "estabilidade": cert.estabilidade.indice if cert else None,
                 "i2": met.get("i2"),
+                "subunidades": met.get("subunidades_avaliaveis"),
                 "maior_parcela": met.get("maior_parcela_populacao"),
                 "loo_anos": met.get("desvio_leave_one_out_max_anos"),
                 "adequacao": cert.adequacao if cert else None,
