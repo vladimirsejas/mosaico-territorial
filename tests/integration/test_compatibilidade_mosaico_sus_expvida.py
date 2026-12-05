@@ -83,3 +83,49 @@ def test_pessoas_ano_zero_suprime_resultado_sem_inventar_valor():
     assert resultado.suprimido is True
     assert resultado.valor is None
     assert resultado.motivo_supressao
+
+
+def test_manifesto_registra_entradas_saida_versoes_e_commit(tmp_path):
+    from mosaico_territorial.contratos import Execucao
+    from mosaico_territorial.procedencia import criar_manifesto_execucao
+
+    dados = carregar_dados()
+    obitos, pessoas_ano = dados["1"]
+    resultado = calcular_esperanca_vida_ao_nascer(
+        obitos,
+        pessoas_ano,
+        territorio_codigo="35",
+        nivel_geografico="uf",
+        periodo_inicio=date(2022, 1, 1),
+        periodo_fim=date(2024, 12, 31),
+        sexo="1",
+        fontes=("EXPVIDA:agregados SIM/POPSVS",),
+    )
+    arquivo_saida = tmp_path / "resultado.json"
+    arquivo_saida.write_text(resultado.model_dump_json(), encoding="utf-8")
+    execucao = Execucao(
+        versao_software="0.1.0",
+        parametros={
+            "indicador": "esperanca_vida_ao_nascer",
+            "territorio": "35",
+            "periodo": "2022-2024",
+            "sexo": "1",
+            "simulacoes": 200,
+            "semente": 20261124,
+        },
+        status="concluida",
+    )
+
+    manifesto = criar_manifesto_execucao(
+        execucao,
+        entradas=(ENTRADAS, REFERENCIA),
+        saidas=(arquivo_saida,),
+        pasta_git=Path(__file__).resolve().parents[2],
+    )
+
+    assert len(manifesto.entradas) == 2
+    assert len(manifesto.saidas) == 1
+    assert manifesto.saidas[0].sha256
+    assert manifesto.commit_git
+    assert manifesto.dependencias["mosaico-sus"] == "0.10.2"
+    assert manifesto.execucao.parametros["territorio"] == "35"
