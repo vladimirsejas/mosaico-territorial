@@ -8,12 +8,12 @@ from mosaico_territorial.contratos import FonteDados, Indicador, Territorio
 
 def test_cria_territorio_com_codigo_textual() -> None:
     territorio = Territorio(
-        codigo="3503307",
+        codigo="3543907",
         nome="Rio Claro",
         nivel="municipio",
     )
 
-    assert territorio.codigo == "3503307"
+    assert territorio.codigo == "3543907"
     assert territorio.sistema_codigo == "IBGE"
 
 
