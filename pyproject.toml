@@ -36,6 +36,7 @@ dependencies = [
 dev = [
   "pytest>=8.3,<10",
   "pytest-cov>=6,<8",
+  "rdflib>=7,<8",
   "ruff>=0.9,<1",
 ]
 

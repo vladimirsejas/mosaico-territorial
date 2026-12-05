@@ -3,11 +3,13 @@
 Uso: python scripts/emitir_e0_nacional.py PASTA_EXPVIDA PASTA_SAIDA [PERIODO]
 
 Lê BRASIL_taxas_por_idade.csv, BRASIL_municipios.csv e MUNICIPIO_MICRORREGIAO.csv; grava
-resultados.jsonl, certificados.jsonl e resumo.csv. Padrão de período: 2022-2024.
+resultados.jsonl, certificados.jsonl, certificados_dqv_prov.jsonl (JSON-LD) e resumo.csv.
+Padrão de período: 2022-2024.
 A estabilidade territorial usa os municípios de cada microrregião. Nada é gravado na
 pasta de entrada.
 """
 
+import json
 import platform
 import sys
 from datetime import date
@@ -21,6 +23,7 @@ from mosaico_territorial.procedencia.execucao import commit_git_atual, versoes_d
 from mosaico_territorial.procedencia.manifesto import calcular_sha256
 from mosaico_territorial.qualidade.certificado_e0 import emitir_certificado_e0
 from mosaico_territorial.qualidade.estabilidade_territorial import estabilidade_da_unidade
+from mosaico_territorial.qualidade.jsonld import certificado_para_jsonld
 
 ARQUIVO = "BRASIL_taxas_por_idade.csv"
 MUNICIPIOS = "BRASIL_municipios.csv"
@@ -51,6 +54,7 @@ def emitir(pasta: Path, saida: Path, periodo: str = "2022-2024") -> pd.DataFrame
     with (
         (saida / "resultados.jsonl").open("w", encoding="utf-8") as f_res,
         (saida / "certificados.jsonl").open("w", encoding="utf-8") as f_cert,
+        (saida / "certificados_dqv_prov.jsonl").open("w", encoding="utf-8") as f_ld,
     ):
         for (codigo, sexo), grupo in taxas.groupby(["codigo", "sexo"]):
             g = grupo.set_index("idade_inicio").reindex(GRUPOS_INICIO)
@@ -70,6 +74,7 @@ def emitir(pasta: Path, saida: Path, periodo: str = "2022-2024") -> pd.DataFrame
             )
             if cert is not None:
                 f_cert.write(cert.model_dump_json() + "\n")
+                f_ld.write(json.dumps(certificado_para_jsonld(cert), ensure_ascii=False) + "\n")
             met = cert.estabilidade.metricas if cert else {}
             linhas.append({
                 "codigo": codigo, "sexo": sexo, "suprimido": res.suprimido, "e0": res.valor,

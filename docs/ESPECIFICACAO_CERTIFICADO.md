@@ -60,11 +60,13 @@ do laudo sem commit, comando e ambiente: dois laudos com o mesmo identificador c
 dizem a mesma coisa sobre o indicador, mesmo emitidos em máquinas ou commits diferentes.
 `scripts/verificar_reexecucao.py` compara lotes por esse identificador.
 
-## Codificação em padrões abertos (planejado, ainda não implementado)
+## Codificação em padrões abertos
 
-Medidas de qualidade em W3C DQV (que estende DCAT), proveniência em W3C PROV-O e facetas
-de linhagem em OpenLineage. O objetivo é que qualquer sistema leia o laudo sem conhecer
-este esquema.
+Implementado: `qualidade/jsonld.py` (`certificado_para_jsonld`) exporta o laudo como JSON-LD,
+com as medidas em W3C DQV (que estende DCAT) e a proveniência em W3C PROV-O. O objetivo é
+que qualquer sistema leia o laudo sem conhecer este esquema. Os 1.116 laudos da emissão
+nacional foram lidos por rdflib e consultados com SPARQL (por exemplo, os 66 resultados com
+nota D). Planejado: facetas de linhagem em OpenLineage.
 
 ## O que já foi verificado e o que não
 
@@ -75,7 +77,7 @@ de numpy e pandas com o mesmo conteúdo científico nos 1.116 laudos.
 Não verificado: reexecução em outra máquina ou sistema operacional; validade da nota de
 adequação para decisão (regra provisória, sem estudo com usuários); teste de estabilidade
 com malhas alternativas (faltam óbitos por idade por município); fontes de incerteza além
-da aleatoriedade dos óbitos; codificação em DQV, PROV e OpenLineage.
+da aleatoriedade dos óbitos; codificação em OpenLineage.
 
 ## Anterioridade
 
