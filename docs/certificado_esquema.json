@@ -1,0 +1,342 @@
+{
+  "$defs": {
+    "CertCompletude": {
+      "additionalProperties": false,
+      "properties": {
+        "total_obitos": {
+          "minimum": 0,
+          "title": "Total Obitos",
+          "type": "number"
+        },
+        "faixas_sem_obitos": {
+          "minimum": 0,
+          "title": "Faixas Sem Obitos",
+          "type": "integer"
+        },
+        "faixas_total": {
+          "exclusiveMinimum": 0,
+          "title": "Faixas Total",
+          "type": "integer"
+        },
+        "menor_celula_publicada": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Menor Celula Publicada"
+        },
+        "menor_celula_suprimida": {
+          "default": false,
+          "title": "Menor Celula Suprimida",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "total_obitos",
+        "faixas_sem_obitos",
+        "faixas_total"
+      ],
+      "title": "CertCompletude",
+      "type": "object"
+    },
+    "CertEstabilidade": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "avaliada",
+            "nao_avaliada"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "indice": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Indice"
+        },
+        "metodo": {
+          "default": "",
+          "title": "Metodo",
+          "type": "string"
+        },
+        "metricas": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Metricas",
+          "type": "object"
+        },
+        "nota": {
+          "default": "",
+          "title": "Nota",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "CertEstabilidade",
+      "type": "object"
+    },
+    "CertIncerteza": {
+      "additionalProperties": false,
+      "properties": {
+        "incerteza_padrao": {
+          "minimum": 0,
+          "title": "Incerteza Padrao",
+          "type": "number"
+        },
+        "semi_intervalo": {
+          "minimum": 0,
+          "title": "Semi Intervalo",
+          "type": "number"
+        },
+        "nivel_confianca": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Nivel Confianca",
+          "type": "number"
+        },
+        "metodo": {
+          "minLength": 1,
+          "title": "Metodo",
+          "type": "string"
+        },
+        "contribuicoes": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Contribuicoes",
+          "type": "object"
+        },
+        "fontes_nao_quantificadas": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Fontes Nao Quantificadas",
+          "type": "array"
+        }
+      },
+      "required": [
+        "incerteza_padrao",
+        "semi_intervalo",
+        "nivel_confianca",
+        "metodo",
+        "contribuicoes"
+      ],
+      "title": "CertIncerteza",
+      "type": "object"
+    },
+    "CertPrivacidade": {
+      "additionalProperties": false,
+      "properties": {
+        "risco": {
+          "enum": [
+            "baixo",
+            "medio",
+            "alto",
+            "nao_avaliado"
+          ],
+          "title": "Risco",
+          "type": "string"
+        },
+        "regra": {
+          "minLength": 1,
+          "title": "Regra",
+          "type": "string"
+        },
+        "limiar_celula": {
+          "exclusiveMinimum": 0,
+          "title": "Limiar Celula",
+          "type": "integer"
+        },
+        "fonte_publica": {
+          "title": "Fonte Publica",
+          "type": "boolean"
+        },
+        "celulas_abaixo_limiar": {
+          "minimum": 0,
+          "title": "Celulas Abaixo Limiar",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "risco",
+        "regra",
+        "limiar_celula",
+        "fonte_publica",
+        "celulas_abaixo_limiar"
+      ],
+      "title": "CertPrivacidade",
+      "type": "object"
+    },
+    "CertProveniencia": {
+      "additionalProperties": false,
+      "properties": {
+        "entradas_sha256": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Entradas Sha256",
+          "type": "object"
+        },
+        "commit_git": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit Git"
+        },
+        "versao_metodo": {
+          "minLength": 1,
+          "title": "Versao Metodo",
+          "type": "string"
+        },
+        "malha_territorial": {
+          "minLength": 1,
+          "title": "Malha Territorial",
+          "type": "string"
+        },
+        "reexecucao": {
+          "minLength": 1,
+          "title": "Reexecucao",
+          "type": "string"
+        },
+        "ambiente": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Ambiente",
+          "type": "object"
+        }
+      },
+      "required": [
+        "entradas_sha256",
+        "versao_metodo",
+        "malha_territorial",
+        "reexecucao"
+      ],
+      "title": "CertProveniencia",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Laudo de um indicador em um território e período.",
+  "properties": {
+    "versao_esquema": {
+      "default": "0.1",
+      "title": "Versao Esquema",
+      "type": "string"
+    },
+    "indicador_id": {
+      "minLength": 1,
+      "title": "Indicador Id",
+      "type": "string"
+    },
+    "territorio_codigo": {
+      "minLength": 1,
+      "title": "Territorio Codigo",
+      "type": "string"
+    },
+    "periodo": {
+      "minLength": 1,
+      "title": "Periodo",
+      "type": "string"
+    },
+    "sexo": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sexo"
+    },
+    "valor": {
+      "title": "Valor",
+      "type": "number"
+    },
+    "unidade": {
+      "title": "Unidade",
+      "type": "string"
+    },
+    "incerteza": {
+      "$ref": "#/$defs/CertIncerteza"
+    },
+    "estabilidade": {
+      "$ref": "#/$defs/CertEstabilidade"
+    },
+    "completude": {
+      "$ref": "#/$defs/CertCompletude"
+    },
+    "privacidade": {
+      "$ref": "#/$defs/CertPrivacidade"
+    },
+    "proveniencia": {
+      "$ref": "#/$defs/CertProveniencia"
+    },
+    "adequacao": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "title": "Adequacao",
+      "type": "string"
+    },
+    "adequacao_regra": {
+      "minLength": 1,
+      "title": "Adequacao Regra",
+      "type": "string"
+    },
+    "componentes_avaliados": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Componentes Avaliados",
+      "type": "array"
+    }
+  },
+  "required": [
+    "indicador_id",
+    "territorio_codigo",
+    "periodo",
+    "valor",
+    "unidade",
+    "incerteza",
+    "estabilidade",
+    "completude",
+    "privacidade",
+    "proveniencia",
+    "adequacao",
+    "adequacao_regra",
+    "componentes_avaliados"
+  ],
+  "title": "CertificadoTerritorial",
+  "type": "object"
+}

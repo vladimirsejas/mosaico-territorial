@@ -1,0 +1,84 @@
+{
+  "versao_esquema": "0.1",
+  "indicador_id": "esperanca_vida_ao_nascer",
+  "territorio_codigo": "11003",
+  "periodo": "2022-01-01/2024-12-31",
+  "sexo": "1",
+  "valor": 72.83485514014654,
+  "unidade": "anos",
+  "incerteza": {
+    "incerteza_padrao": 0.3501949463072871,
+    "semi_intervalo": 0.6863694877442157,
+    "nivel_confianca": 0.95,
+    "metodo": "simulacao de Poisson dos obitos (percentis 2,5 e 97,5; GUM suplemento 1)",
+    "contribuicoes": {
+      "0 anos": 0.16789757298502603,
+      "1-4 anos": 0.02707994276825721,
+      "5-14 anos": 0.015806974066490936,
+      "15-39 anos": 0.16120911966216403,
+      "40-64 anos": 0.1817843130265659,
+      "65 anos ou mais": 0.44622207749149595
+    },
+    "fontes_nao_quantificadas": [
+      "subnotificacao e erro de classificacao dos obitos",
+      "erro na estimativa da populacao (denominador)",
+      "erro na idade declarada"
+    ]
+  },
+  "estabilidade": {
+    "status": "avaliada",
+    "indice": 1.0,
+    "metodo": "heterogeneidade de Cochran (I2) do indicador entre subunidades com erro padrao estimado, mais influencia leave-one-out; indice = 1 - I2",
+    "metricas": {
+      "i2": 0.0,
+      "q": 2.006438569911164,
+      "subunidades_avaliaveis": 5.0,
+      "cobertura_populacao": 0.9552312381534275,
+      "maior_parcela_populacao": 0.5878791402882666,
+      "desvio_leave_one_out_max_anos": 0.2941171132733871
+    },
+    "nota": "municipio mais influente: 110002; proxy de sensibilidade a agregacao; nao substitui teste com malhas alternativas"
+  },
+  "completude": {
+    "total_obitos": 2031.0,
+    "faixas_sem_obitos": 0,
+    "faixas_total": 18,
+    "menor_celula_publicada": null,
+    "menor_celula_suprimida": true
+  },
+  "privacidade": {
+    "risco": "baixo",
+    "regra": "heuristica v1: celula pequena = 1 a 9 obitos (convencao do CDC WONDER); fonte publica de dados abertos; risco adicional baixo; menor celula suprimida no certificado se abaixo do limiar; nao e garantia formal de privacidade",
+    "limiar_celula": 10,
+    "fonte_publica": true,
+    "celulas_abaixo_limiar": 2
+  },
+  "proveniencia": {
+    "entradas_sha256": {
+      "BRASIL_taxas_por_idade.csv": "98b3a2bd6a1659694f9b5d69e6eda579b1084c68b1fde3d53700d98a1ee2f15b",
+      "BRASIL_municipios.csv": "de2246ee57b59b3f6d4dfe547056c406b3da6c398baa7a38688c6a7f23b27eab",
+      "MUNICIPIO_MICRORREGIAO.csv": "1dfb9ec37ac5390cae3d86025b3d87b28101cd6377965c7006fbd019bf02c16d"
+    },
+    "commit_git": "ca5910f0739405772a74ea289a8778a0e01b838e",
+    "versao_metodo": "motor-sobrevivencia=1; simulacoes=200; semente=20261124",
+    "malha_territorial": "microrregioes IBGE (versao da malha nao registrada na fonte)",
+    "reexecucao": "python scripts/emitir_e0_nacional.py PASTA_EXPVIDA PASTA_SAIDA 2022-2024",
+    "ambiente": {
+      "mosaico-territorial": "0.1.0",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "pyarrow": "24.0.0",
+      "pydantic": "2.13.5",
+      "PyYAML": "6.0.3",
+      "python": "3.13.18"
+    }
+  },
+  "adequacao": "B",
+  "adequacao_regra": "v0.3 (provisoria): semi-intervalo 95% <= 0,5 ano = A; <= 1,0 = B; <= 2,0 = C; acima disso ou faixa etaria sem pessoas-ano = D. Se a estabilidade territorial foi avaliada e retirar um unico municipio muda o valor da unidade em mais de 1 ano, rebaixa um nivel (minimo D). Estabilidade nao avaliada nao altera a nota.",
+  "componentes_avaliados": [
+    "incerteza",
+    "completude",
+    "privacidade",
+    "estabilidade"
+  ]
+}
