@@ -10,7 +10,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from mosaico_territorial.contratos import Execucao
 from mosaico_territorial.procedencia.manifesto import ManifestoArquivo, criar_manifesto_arquivo
 
-DEPENDENCIAS_PADRAO = ("mosaico-territorial", "mosaico-sus", "pandas", "pyarrow", "pydantic", "PyYAML")
+DEPENDENCIAS_PADRAO = (
+    "mosaico-territorial", "mosaico-sus", "pandas", "pyarrow", "pydantic", "PyYAML"
+)
 
 
 class ManifestoExecucao(BaseModel):
