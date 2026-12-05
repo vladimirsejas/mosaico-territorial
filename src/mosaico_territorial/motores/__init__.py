@@ -5,6 +5,7 @@ from mosaico_territorial.motores.sobrevivencia import (
     GRUPOS_LARGURA,
     NUM_GRUPOS,
     EstimativaE0,
+    contribuicao_por_faixa,
     esperanca_vida_com_incerteza,
     tabua_de_vida,
 )
@@ -14,6 +15,7 @@ __all__ = [
     "GRUPOS_LARGURA",
     "NUM_GRUPOS",
     "EstimativaE0",
+    "contribuicao_por_faixa",
     "esperanca_vida_com_incerteza",
     "tabua_de_vida",
 ]

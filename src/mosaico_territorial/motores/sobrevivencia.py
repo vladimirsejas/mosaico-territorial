@@ -105,3 +105,44 @@ def esperanca_vida_com_incerteza(
         return EstimativaE0(float(ponto), float("nan"), float("nan"), int(validos.size))
     inferior, superior = np.percentile(validos, [2.5, 97.5])
     return EstimativaE0(float(ponto), float(inferior), float(superior), int(validos.size))
+
+
+FAIXAS_CONTRIBUICAO: dict[str, tuple[int, int]] = {
+    "0 anos": (0, 1),
+    "1-4 anos": (1, 2),
+    "5-14 anos": (2, 4),
+    "15-39 anos": (4, 8),
+    "40-64 anos": (8, 13),
+    "65 anos ou mais": (13, NUM_GRUPOS),
+}
+
+
+def contribuicao_por_faixa(
+    obitos: Sequence[float],
+    pessoas_ano: Sequence[float],
+    sexo: str,
+    *,
+    simulacoes: int = 400,
+    semente: int = 20261124,
+) -> dict[str, float]:
+    """Parcela da variância de e0 atribuível à aleatoriedade dos óbitos de cada faixa.
+
+    Sorteia Poisson de uma faixa por vez, mantendo as outras no valor observado, e
+    normaliza as variâncias para somarem 1. É uma decomposição de primeira ordem,
+    suficiente para dizer onde está a maior parte da incerteza. Vazio se não calculável.
+    """
+    d = np.asarray(obitos, dtype=float)
+    if not np.isfinite(tabua_de_vida(d, pessoas_ano, sexo)[0]):
+        return {}
+    gerador = np.random.default_rng(semente)
+    variancias: dict[str, float] = {}
+    for nome, (ini, fim) in FAIXAS_CONTRIBUICAO.items():
+        sorteios = np.tile(d, (simulacoes, 1))
+        sorteios[:, ini:fim] = gerador.poisson(d[ini:fim], size=(simulacoes, fim - ini))
+        valores = tabua_de_vida(sorteios, pessoas_ano, sexo)
+        validos = valores[np.isfinite(valores)]
+        variancias[nome] = float(np.var(validos, ddof=1)) if validos.size > 2 else 0.0
+    total = sum(variancias.values())
+    if total <= 0:
+        return {}
+    return {nome: v / total for nome, v in variancias.items()}
