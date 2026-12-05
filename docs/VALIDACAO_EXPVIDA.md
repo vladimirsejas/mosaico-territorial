@@ -70,3 +70,22 @@ com os arquivos de entrada locais e seus manifestos de proveniência.
 - Testes de integração novos: 4 aprovados (homens, mulheres, supressão por pessoas-ano inválidas e manifesto de execução).
 
 A aprovação confirma que as duas estimativas pontuais foram reproduzidas dentro da tolerância definida e que o manifesto consegue registrar hashes das entradas e da saída, parâmetros, versões de dependências e commit Git.
+
+## Segunda validação: microrregião de Rio Claro (dados reais)
+
+Além do caso agregado de São Paulo, o Mosaico Territorial recalcula a expectativa de vida da
+**Microrregião de Rio Claro (código IBGE 35026)** a partir de óbitos e pessoas-ano por faixa
+etária, nos seis períodos do EXPVIDA (2000-2004, 2005-2009, 2010-2014, 2015-2019, 2020-2021
+e 2022-2024) e para os dois sexos: 12 estimativas.
+
+Resultado: as 12 estimativas pontuais reproduzem o EXPVIDA dentro de 0,000051 ano (maior
+diferença observada: 0,00005 ano, compatível com o arredondamento a quatro casas da referência).
+Os dados de entrada estão em `tests/fixtures/expvida_microrregiao_rio_claro_taxas.csv` e a
+referência em `tests/fixtures/expvida_microrregiao_rio_claro_referencia.csv`, ambos extraídos
+das saídas públicas do EXPVIDA (`BRASIL_taxas_por_idade.csv` e `BRASIL_microrregioes.csv`).
+
+Limite: esta validação confirma o **cálculo** sobre dados já agregados por faixa etária. Ela não
+valida a leitura dos arquivos brutos do SIM e da população, que continua pendente. O município
+de Rio Claro isolado (código 354390) não entra nesta comparação porque as saídas públicas do
+EXPVIDA trazem, para município, apenas o total de óbitos e pessoas-ano, sem a divisão por faixa
+etária que o cálculo exige.
