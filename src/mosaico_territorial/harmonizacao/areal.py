@@ -37,7 +37,9 @@ def pesos_areais(fonte: gpd.GeoDataFrame, alvo: gpd.GeoDataFrame) -> pd.DataFram
 
 
 def pesos_por_populacao(
-    fonte: gpd.GeoDataFrame, alvo: gpd.GeoDataFrame, pontos_populacao: gpd.GeoDataFrame,
+    fonte: gpd.GeoDataFrame,
+    alvo: gpd.GeoDataFrame,
+    pontos_populacao: gpd.GeoDataFrame,
     coluna_populacao: str,
 ) -> pd.DataFrame:
     """Peso = parcela da população da fonte (dada por pontos, ex. CNEFE) que cai em cada alvo.
@@ -52,7 +54,9 @@ def pesos_por_populacao(
     na_fonte = na_fonte.rename(columns={"index_right": "id_fonte"})
     com_alvo = gpd.sjoin(
         na_fonte[[coluna_populacao, "id_fonte", na_fonte.geometry.name]],
-        alvo[[alvo.geometry.name]], how="inner", predicate="within",
+        alvo[[alvo.geometry.name]],
+        how="inner",
+        predicate="within",
     ).rename(columns={"index_right": "id_alvo"})
     soma = com_alvo.groupby(["id_fonte", "id_alvo"])[coluna_populacao].sum().rename("pop")
     pesos = soma.reset_index()
@@ -67,9 +71,7 @@ def pesos_por_populacao(
     return pesos.reset_index(drop=True)
 
 
-def transferir(
-    valores: pd.Series, pesos: pd.DataFrame, *, tipo: str = "extensiva"
-) -> pd.Series:
+def transferir(valores: pd.Series, pesos: pd.DataFrame, *, tipo: str = "extensiva") -> pd.Series:
     """Aplica pesos a valores indexados pela fonte e devolve valores por alvo.
 
     ``extensiva`` (contagens): soma valor*peso. ``intensiva`` (taxas, médias): média
