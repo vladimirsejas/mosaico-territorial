@@ -10,7 +10,7 @@ from mosaico_sus import INICIO
 
 from mosaico_territorial.indicadores import calcular_esperanca_vida_ao_nascer
 
-PASTA = Path(__file__).parent
+PASTA = Path(__file__).parent.parent
 ENTRADAS = PASTA / "fixtures" / "expvida_sp_2022_2024.csv"
 REFERENCIA = PASTA / "fixtures" / "expvida_sp_2022_2024_referencia.csv"
 TOLERANCIA = 5.1e-5
