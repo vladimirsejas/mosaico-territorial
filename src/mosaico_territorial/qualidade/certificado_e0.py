@@ -19,20 +19,28 @@ Z95 = 1.959964
 LIMIAR_CELULA = 5
 # Regra v0 (a revisar com validação): largura do semi-intervalo de 95%, em anos de e0.
 LIMITES_ADEQUACAO = ((0.5, "A"), (1.0, "B"), (2.0, "C"))
+LIMITE_INFLUENCIA_ANOS = 1.0
 REGRA_ADEQUACAO = (
-    "v0: semi-intervalo 95% <= 0,5 ano = A; <= 1,0 = B; <= 2,0 = C; acima disso ou "
-    "faixa etaria sem pessoas-ano = D. Considera apenas a incerteza; estabilidade "
-    "territorial nao entra enquanto nao avaliada."
+    "v0.3 (provisoria): semi-intervalo 95% <= 0,5 ano = A; <= 1,0 = B; <= 2,0 = C; acima "
+    "disso ou faixa etaria sem pessoas-ano = D. Se a estabilidade territorial foi avaliada e "
+    "retirar um unico municipio muda o valor da unidade em mais de 1 ano, rebaixa um nivel "
+    "(minimo D). Estabilidade nao avaliada nao altera a nota."
 )
 
 
-def classificar_adequacao(semi_intervalo: float, completo: bool) -> str:
+def classificar_adequacao(
+    semi_intervalo: float, completo: bool, influencia_anos: float | None = None
+) -> str:
     if not completo:
         return "D"
-    for limite, letra in LIMITES_ADEQUACAO:
+    letra = "D"
+    for limite, candidata in LIMITES_ADEQUACAO:
         if semi_intervalo <= limite:
-            return letra
-    return "D"
+            letra = candidata
+            break
+    if influencia_anos is not None and influencia_anos > LIMITE_INFLUENCIA_ANOS:
+        letra = "ABCD"[min(3, "ABCD".index(letra) + 1)]
+    return letra
 
 
 def emitir_certificado_e0(
@@ -45,6 +53,7 @@ def emitir_certificado_e0(
     malha_territorial: str,
     reexecucao: str,
     semente: int = 20261124,
+    estabilidade: CertEstabilidade | None = None,
 ) -> CertificadoTerritorial | None:
     """Emite o laudo de um Resultado de e0. Devolve None se o resultado foi suprimido."""
     if resultado.suprimido:
@@ -59,6 +68,10 @@ def emitir_certificado_e0(
     sem_obitos = sum(1 for o in obitos if o <= 0)
     completo = all(p > 0 for p in pessoas_ano)
     celula_min = min(positivas) if positivas else None
+    avaliada = estabilidade is not None and estabilidade.status == "avaliada"
+    influencia = (
+        estabilidade.metricas.get("desvio_leave_one_out_max_anos") if avaliada else None
+    )
     risco = "medio" if celula_min is not None and celula_min < LIMIAR_CELULA else "baixo"
 
     return CertificadoTerritorial(
@@ -80,10 +93,8 @@ def emitir_certificado_e0(
                 "erro na idade declarada",
             ),
         ),
-        estabilidade=CertEstabilidade(
-            status="nao_avaliada",
-            nota="indice de estabilidade frente a trocas de malha ainda nao implementado",
-        ),
+        estabilidade=estabilidade
+        or CertEstabilidade(status="nao_avaliada", nota="nao calculada nesta emissao"),
         completude=CertCompletude(
             total_obitos=float(sum(obitos)),
             faixas_sem_obitos=sem_obitos,
@@ -105,7 +116,10 @@ def emitir_certificado_e0(
             malha_territorial=malha_territorial,
             reexecucao=reexecucao,
         ),
-        adequacao=classificar_adequacao(semi, completo),
+        adequacao=classificar_adequacao(semi, completo, influencia),
         adequacao_regra=REGRA_ADEQUACAO,
-        componentes_avaliados=("incerteza", "completude", "privacidade"),
+        componentes_avaliados=(
+            ("incerteza", "completude", "privacidade")
+            + (("estabilidade",) if avaliada else ())
+        ),
     )

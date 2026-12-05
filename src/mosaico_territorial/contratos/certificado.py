@@ -40,6 +40,8 @@ class CertEstabilidade(BaseModel):
 
     status: Estabilidade
     indice: float | None = Field(default=None, ge=0, le=1)
+    metodo: str = ""
+    metricas: dict[str, float] = Field(default_factory=dict)
     nota: str = ""
 
     @model_validator(mode="after")
