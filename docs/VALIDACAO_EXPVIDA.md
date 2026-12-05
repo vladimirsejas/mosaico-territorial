@@ -89,3 +89,7 @@ valida a leitura dos arquivos brutos do SIM e da população, que continua pende
 de Rio Claro isolado (código 354390) não entra nesta comparação porque as saídas públicas do
 EXPVIDA trazem, para município, apenas o total de óbitos e pessoas-ano, sem a divisão por faixa
 etária que o cálculo exige.
+
+## Validação nacional do motor de sobrevivência (05/12/2026)
+
+O script `scripts/validar_expvida_nacional.py` recalcula o e0 de todas as 558 microrregiões, dos 27 estados e do Brasil, em 6 períodos e para os dois sexos, a partir de `BRASIL_taxas_por_idade.csv`, e compara com o e0 publicado pelo EXPVIDA. Resultado: 7.032 de 7.032 comparações dentro de 0,000051 ano (diferença máxima de 0,00005, que é o arredondamento em 4 casas). Em 3 casos, de uma microrregião instável, nem o EXPVIDA nem o motor produzem valor, e isso foi contado como concordância. Os arquivos do EXPVIDA não são versionados aqui (têm vários MB); o script recebe o caminho da pasta. Esta validação cobre o valor pontual de e0; os intervalos de incerteza usam outro gerador de números aleatórios e não são idênticos aos da referência.
