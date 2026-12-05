@@ -28,6 +28,8 @@ O primeiro recorte de desenvolvimento será o estado de São Paulo, com Rio Clar
 - Manifesto de integridade de arquivos com SHA-256.
 - Contrato `Resultado`: valor de um indicador por território e período, com natureza (observado, estimado ou inferido), incerteza, denominador e supressão com motivo. Resultado inválido não é aceito.
 - Manifesto de execução: liga arquivos de entrada e saída (com hash), parâmetros, versões das dependências e commit do código.
+- Integração com Mosaico-SUS 0.10.2 para calcular expectativa de vida ao nascer, com intervalo de incerteza e contrato comum de resultado.
+- Teste de concordância com referência publicada pelo EXPVIDA: São Paulo, 2022–2024, homens e mulheres.
 - CLI para consultar versão, status, inspecionar arquivos e gerar manifestos.
 
 Exemplos:
@@ -83,7 +85,7 @@ ruff check .
 
 ## Situação
 
-O repositório está na fase de fundação. A leitura e a inspeção de arquivos já existem; ingestão específica do SIM, normalização demográfica, cálculo de indicadores, incerteza e pipeline científico ainda precisam ser implementados e validados. Nenhum indicador deve ser considerado validado apenas por estar disponível no software.
+O repositório está na fase de fundação. A leitura e a inspeção de arquivos já existem. A integração inicial com Mosaico-SUS e o teste de concordância do e0 estadual foram implementados; a ingestão bruta específica do SIM/POPSVS, a normalização demográfica completa e a validação municipal ainda precisam ser implementadas. Nenhum indicador deve ser considerado validado apenas por estar disponível no software.
 
 ## Licença
 
